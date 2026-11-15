@@ -73,8 +73,8 @@ np=$(grep -c ^processor /proc/cpuinfo)
 runfastcheck=0
 runmemcheck=0
 runexpmemcheck=0
-GCC=gcc-14
-CLANG=clang-18
+GCC=gcc-15
+CLANG=clang-21
 
 for arg in $*; do
     if [[ $arg =~ (.*)=(.*) ]] ; then

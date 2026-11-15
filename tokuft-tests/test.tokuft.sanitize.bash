@@ -37,6 +37,9 @@ function testit_sanitize() {
 ASAN_OPTIONS="detect_odr_violation=0" CC=$CLANG CXX=$CLANGPP CXXFLAGS=-fsanitize=address \
     testit_sanitize asan
 
+CC=$CLANG CXX=$CLANGPP CXXFLAGS="-fsanitize=memory -fsanitize-memory-track-origins"
+    testit_sanitize msan
+
 TSAN_OPTIONS="suppressions=$PWD/tokuft.tsan.suppressions second_deadlock_stack=1" CC=$CLANG CXX=$CLANGPP CXXFLAGS=-fsanitize=thread \
     testit_sanitize tsan
 

@@ -12,8 +12,9 @@ bash test.tokuft.bash runmemcheck=1
 bash test.tokuft.bash runexpmemcheck=1
 
 # run tests with the address sanitizer
+# run tests with the memory sanitizer
 # run tests with the thread sanitizer
-bash test.tokudb.sanitize.bash
+bash test.tokuft.sanitize.bash
 
 Speedups
 
@@ -27,7 +28,9 @@ Issue 1.
 # Add zstd compression.
 
 Issue 2.
-# clang-19 thread sanitizer reports bogus data races.
+# clang-19 thread sanitizer reports false positive data races
+# compared to clang-18.
+# Test with "ignore_uninstrumented_modules" TSAN option.
 
 Issue 3.
 # USE C++ STL threads and containers where appropriate.
@@ -38,6 +41,30 @@ Issue 4.
 Issue 5.
 # Test with the memory sanitizer.
 
+Issue 6.
+# Run the tests with the tokudb version history files.
+
+Issue 7.
+# Where are the requirements documents?
+# Where are the design documents?
+
+Issue 8.
+# Where is the bug tracking history?
+
+Issue 9. Test plan
+# Functional tests
+test.tokuft.bash
+test.tokuft.sanitize.bash
+
+# Stress tests
+Where are the stress tests?
+
+# Performance tests
+Where are the performance tests?
+
+# Test coverage
+Coverage analysis
+
 Bugs
 
 Bug 1.
@@ -45,7 +72,7 @@ Bug 1.
 # If this variable gets messed up, an assert may erroneously fire.
 # Fixed on nov2024-update branch
 
-Bug 2.
+ Bug 2.
 # SUMMARY: ThreadSanitizer: data race /home/rfp/projects-tokuft/tokuft/portability/os_malloc.cc:283:10 in os_malloc_usable_size(void const*)
 # SUMMARY: ThreadSanitizer: data race /home/rfp/projects-tokuft/tokuft/portability/portability.cc:147:20 in toku_os_get_pagesize()
 # Sometimes detected with running the locktree tests.
@@ -98,3 +125,11 @@ bug 10.
 
 bug 11.
 # Use of memory sanitizer caused assert in portability/memory.cc
+
+bug 12.
+clang-21 
+/home/rfp/projects-tokuft-nov2026/tokuft/src/tests/get_key_after_bytes_unit.cc:85:21: error: 
+      variable 'k' is uninitialized when passed as a const pointer argument here
+      [-Werror,-Wuninitialized-const-pointer]
+   85 |     dbt_init(&key, &k, sizeof k);
+
