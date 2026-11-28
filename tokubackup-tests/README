@@ -67,5 +67,9 @@ some tests fail due to bug #3.
 Issue #? closed
 
 Issue #?: 
-Need a backup stress and verification test.
+Need to define and run backup stress and verification tests.
+Issue #? open
+
+Issue #?
+Need to define and run performance tests.
 Issue #? open
