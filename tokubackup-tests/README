@@ -13,17 +13,21 @@ bash test.tokubackup.bash runhelgrind=1
 # turn off address space randomization
 setarch x86_64 -R SOME_PROGRAM
 
-Bug #1: test6477_close_injection sometimes aborts
-Bug #1: open
+Issue #1:
+multiple_backup fails when it accesses the wrong data files.
+Issue #1 closed
 
-Bug #2:
+Issue #2: test6477_close_injection sometimes aborts
+Issue #2: open
+
+Issue #3:
 tests with clang-18 and tsan passes
 tests with clang-19 and tsan fails
 tests with clang-21 and tsan fails
 tests with clang-22 and tsan fails
 tests with gcc-15 and tsan fails
 failing tests are caused by data races protected by rwlock's.
-Bug #2 resolution:
+Issue #2 resolution:
 Data races appear to be false positive reports.
 The TSAN option 'ignore_noninstrumented_modules=1' causes the
 false positives to no longer reported.
@@ -33,19 +37,35 @@ option set.
 Perhaps the standard library that include rwlock's is not
 instrumented by TSAN are the cause of these problems.
 At least gemini thinks so.
-Bug #2: closed
+Problem resolved by adding ignore_noninsrumented_modules=1 to TSAN
+options.
+Issue #3: closed
 
-Bug #3: tests with tsan and gcc-14 cause FATAL unexpected memory map
+Issue #4:
+unlink_during_copy_test6515 sometimes fails
+Issue #4 open
+
+Issue #5:
+many_directories test sometimes fails due to race between the main
+thread doing file changes and the backup thread doing the backup
+Issue #5 open
+
+Issue #6:
+test helgrind/open_close_6731 sometimes fails due to data race in pthread_create
+running ubuntu 26.04.1 on 12 thread 8 GB memory laptop
+added a helgrind suppression
+Issue #6 open
+
+Issue #?:
+tests with tsan and gcc-14 cause FATAL unexpected memory map
 the exclude_all_files tests does not compile
 All tests pass when run with setarch x86_64 -R ./test
 However, check_check test crashes
 
 gcc-15 compiles with tsan and tests run
-some tests fail due to bug #2.
-Bug #3 closed
+some tests fail due to bug #3.
+Issue #? closed
 
-Bug #4:
-test helgrind/open_close_6731 sometimes fails due to data race in pthread_create
-running ubuntu 26.04.1 on 12 thread 8 GB memory laptop
-added a helgrind suppression
-Bug #4 closed
+Issue #?: 
+Need a backup stress and verification test.
+Issue #? open
